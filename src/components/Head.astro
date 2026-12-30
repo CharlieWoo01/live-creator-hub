@@ -1,0 +1,63 @@
+---
+/** Adds the social sharing image and structured data to Starlight's defaults. */
+import Default from '@astrojs/starlight/components/Head.astro';
+import { site } from '@/config/site';
+import { getBreadcrumbs } from '@/utils/breadcrumbs';
+import { withBase } from '@/utils/url';
+
+const { id, entry, lastUpdated } = Astro.locals.starlightRoute;
+const { title, description, hero } = entry.data;
+const absolute = (path: string) => new URL(path, Astro.site).href;
+const image = absolute(withBase('/og.png'));
+const publisher = { '@type': 'Organization', name: site.name, url: absolute(withBase('/')) };
+
+const graph = hero
+  ? [
+      {
+        '@type': 'WebSite',
+        name: site.name,
+        description: site.description,
+        url: absolute(withBase('/')),
+        inLanguage: site.locale,
+      },
+    ]
+  : [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: getBreadcrumbs(id, title).map(({ label, href }, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: label,
+          item: absolute(href),
+        })),
+      },
+      // Guides only: section pages and calculators are not articles.
+      ...(id.includes('/') && !id.startsWith('tools/')
+        ? [
+            {
+              '@type': 'Article',
+              headline: title,
+              description,
+              image,
+              dateModified: lastUpdated?.toISOString(),
+              author: publisher,
+              publisher,
+              mainEntityOfPage: absolute(withBase(`/${id}/`)),
+            },
+          ]
+        : []),
+    ];
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+---
+
+<Default />
+<meta property="og:image" content={image} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={`${site.name}: guides and tools for LIVE creators`} />
+<meta name="twitter:title" content={title} />
+{description && <meta name="twitter:description" content={description} />}
+<meta name="twitter:image" content={image} />
+{id !== '404' && (
+  <script is:inline type="application/ld+json" set:html={jsonLd.replaceAll('<', '\\u003c')} />
+)}

@@ -27,6 +27,7 @@ export default defineConfig({
       })),
       components: {
         Footer: './src/components/Footer.astro',
+        Head: './src/components/Head.astro',
         Header: './src/components/Header.astro',
         Hero: './src/components/home/Hero.astro',
         PageFrame: './src/components/PageFrame.astro',

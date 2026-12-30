@@ -1,0 +1,27 @@
+---
+/**
+ * Replaces Starlight's ThemeProvider so first-time visitors get dark mode.
+ *
+ * Starlight stores 'dark', 'light', or '' (the visitor chose "Auto"). A missing key means no
+ * choice has been made, so we save 'dark', which also keeps the theme switcher in sync.
+ */
+---
+
+{/* Inlined to avoid a flash of the wrong theme. */}
+<script is:inline>
+  (() => {
+    const key = 'starlight-theme';
+    let theme = 'dark';
+    try {
+      const stored = localStorage.getItem(key);
+      if (stored === null) localStorage.setItem(key, theme);
+      else theme = stored;
+    } catch {
+      // Storage is blocked: stay on dark.
+    }
+    if (theme !== 'light' && theme !== 'dark') {
+      theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    }
+    document.documentElement.dataset.theme = theme;
+  })();
+</script>

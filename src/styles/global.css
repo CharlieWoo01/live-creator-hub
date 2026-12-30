@@ -1,0 +1,80 @@
+@layer base, starlight, theme, components, utilities;
+
+@import '@astrojs/starlight-tailwind';
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+/*
+ * Design tokens. This is the only place colours are defined.
+ * Use them through the Tailwind utilities below: bg-surface, text-muted, border-border...
+ */
+:root {
+  --hub-background: #0b0f19;
+  --hub-surface: #151b2b;
+  --hub-elevated: #1c2436;
+  --hub-primary: #8b5cf6;
+  --hub-primary-hover: #7c3aed;
+  --hub-accent: #22d3ee;
+  --hub-text: #f8fafc;
+  --hub-muted: #94a3b8;
+  --hub-border: #283247;
+  --hub-success: #22c55e;
+  --hub-warning: #f59e0b;
+  --hub-error: #ef4444;
+  /* Links and selected items: tints of the primary colour that stay readable as text. */
+  --hub-link: #c4b5fd;
+  --hub-link-contrast: #2e1065;
+}
+
+:root[data-theme='light'] {
+  --hub-background: #f8fafc;
+  --hub-surface: #ffffff;
+  --hub-elevated: #f1f5f9;
+  --hub-primary: #7c3aed;
+  --hub-primary-hover: #6d28d9;
+  --hub-accent: #0e7490;
+  --hub-text: #0f172a;
+  --hub-muted: #475569;
+  --hub-border: #e2e8f0;
+  --hub-success: #15803d;
+  --hub-warning: #b45309;
+  --hub-error: #b91c1c;
+  --hub-link: #6d28d9;
+  --hub-link-contrast: #ede9fe;
+}
+
+@theme inline {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--hub-background);
+  --color-surface: var(--hub-surface);
+  --color-elevated: var(--hub-elevated);
+  --color-primary: var(--hub-primary);
+  --color-primary-hover: var(--hub-primary-hover);
+  --color-accent: var(--hub-accent);
+  --color-foreground: var(--hub-text);
+  --color-muted: var(--hub-muted);
+  --color-border: var(--hub-border);
+  --color-success: var(--hub-success);
+  --color-warning: var(--hub-warning);
+  --color-error: var(--hub-error);
+}
+
+/* Map Starlight's theme onto the tokens above, for both themes. */
+:root,
+:root[data-theme='light'] {
+  --sl-font: 'Inter Variable';
+  --sl-color-white: var(--hub-text);
+  --sl-color-gray-3: var(--hub-muted);
+  --sl-color-gray-5: var(--hub-border);
+  --sl-color-gray-6: var(--hub-elevated);
+  --sl-color-black: var(--hub-background);
+  --sl-color-accent: var(--hub-primary);
+  --sl-color-accent-high: var(--hub-link);
+  --sl-color-accent-low: var(--hub-link-contrast);
+  --sl-color-bg-nav: var(--hub-surface);
+  --sl-color-bg-sidebar: var(--hub-surface);
+  --sl-color-bg-inline-code: var(--hub-elevated);
+  --sl-color-hairline: var(--hub-border);
+  --sl-color-hairline-light: var(--hub-border);
+}

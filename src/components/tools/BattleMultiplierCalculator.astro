@@ -1,0 +1,91 @@
+---
+const presets = [2, 3, 5];
+---
+
+<battle-calculator class="calculator not-content">
+  <form>
+    <div class="field">
+      <label for="base-points">Base points</label>
+      <input
+        id="base-points"
+        name="base"
+        type="number"
+        min="0"
+        step="any"
+        inputmode="decimal"
+        value="1000"
+      />
+    </div>
+    <div class="field">
+      <label for="multiplier">Multiplier</label>
+      <input
+        id="multiplier"
+        name="multiplier"
+        type="number"
+        min="0"
+        step="any"
+        inputmode="decimal"
+        value="2"
+      />
+      <div class="presets" role="group" aria-label="Common multipliers">
+        {presets.map((n) => (
+          <button type="button" data-multiplier={n}>
+            {n}×
+          </button>
+        ))}
+      </div>
+    </div>
+  </form>
+  <output class="results" for="base-points multiplier">
+    <span>
+      Total points <strong data-total>2,000</strong>
+    </span>
+    <span>
+      Added by the multiplier <strong data-extra>1,000</strong>
+    </span>
+  </output>
+</battle-calculator>
+
+<script>
+  import { battlePoints, parseAmount } from '@/scripts/calculators';
+  import { trackCalculator } from '@/scripts/analytics';
+
+  const format = new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 });
+
+  class BattleCalculator extends HTMLElement {
+    connectedCallback() {
+      const form = this.querySelector('form')!;
+      const base = this.querySelector<HTMLInputElement>('[name=base]')!;
+      const multiplier = this.querySelector<HTMLInputElement>('[name=multiplier]')!;
+
+      const update = () => {
+        const result = battlePoints(parseAmount(base.value), parseAmount(multiplier.value));
+        this.querySelector('[data-total]')!.textContent = result
+          ? format.format(result.total)
+          : '–';
+        this.querySelector('[data-extra]')!.textContent = result
+          ? format.format(result.extra)
+          : '–';
+        this.querySelectorAll<HTMLElement>('[data-multiplier]').forEach((button) => {
+          const active = Number(button.dataset.multiplier) === Number(multiplier.value);
+          button.setAttribute('aria-pressed', String(active));
+        });
+      };
+
+      form.addEventListener('submit', (event) => event.preventDefault());
+      form.addEventListener('input', () => {
+        update();
+        trackCalculator('battle-multiplier');
+      });
+      form.addEventListener('click', ({ target }) => {
+        const button = (target as Element).closest<HTMLElement>('[data-multiplier]');
+        if (!button) return;
+        multiplier.value = button.dataset.multiplier!;
+        update();
+        trackCalculator('battle-multiplier');
+      });
+      update();
+    }
+  }
+  customElements.define('battle-calculator', BattleCalculator);
+</script>

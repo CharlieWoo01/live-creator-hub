@@ -1,0 +1,23 @@
+---
+title: Battle Multiplier Calculator
+description: See how a multiplier changes a number of battle points.
+sidebar:
+  order: 1
+---
+
+import BattleMultiplierCalculator from '@/components/tools/BattleMultiplierCalculator.astro';
+
+Enter a number of points and a multiplier to see the total, and how much of it comes from the multiplier.
+
+<BattleMultiplierCalculator />
+
+:::note[This is only arithmetic]
+The calculator multiplies two numbers. It does not know the rules of your battle. When a multiplier applies, what it applies to and how large it is are decided by TikTok and may vary.
+:::
+
+## How it works
+
+- **Total points** = base points × multiplier
+- **Added by the multiplier** = total points − base points
+
+For example, 1,000 points at 3× is 3,000 points in total, so the multiplier added 2,000.

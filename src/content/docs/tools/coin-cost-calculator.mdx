@@ -1,0 +1,23 @@
+---
+title: Coin Cost Calculator
+description: Estimate what a number of coins costs, using the price you were shown.
+sidebar:
+  order: 2
+---
+
+import CoinCostCalculator from '@/components/tools/CoinCostCalculator.astro';
+
+Coin prices vary, so this calculator does not guess them. Enter the price you see in TikTok and it works out the rest.
+
+<CoinCostCalculator />
+
+:::caution[This is what a viewer pays, not what a creator earns]
+The cost of coins is not the same as creator earnings. See [Understanding creator rewards](../../gifts/understanding-creator-rewards/).
+:::
+
+## How it works
+
+- **Price per coin** = pack price ÷ coins in the pack
+- **Estimated cost** = number of coins × price per coin
+
+The result is an estimate. Packs may only be sold in fixed sizes, larger packs may have a different price per coin, and taxes or app store fees can change the final amount. The price shown at checkout is the one that counts.

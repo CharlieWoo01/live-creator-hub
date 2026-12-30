@@ -1,0 +1,84 @@
+---
+const currencies = ['GBP', 'USD', 'EUR'];
+---
+
+<coin-calculator class="calculator not-content">
+  <form>
+    <div class="field">
+      <label for="coins">Number of coins</label>
+      <input id="coins" name="coins" type="number" min="0" step="1" inputmode="numeric" />
+    </div>
+    <div class="field">
+      <label for="currency">Currency</label>
+      <select id="currency" name="currency">
+        {currencies.map((currency) => (
+          <option>{currency}</option>
+        ))}
+      </select>
+    </div>
+    <fieldset class="field wide">
+      <legend>Which price do you have?</legend>
+      <label>
+        <input type="radio" name="mode" value="pack" checked /> Price of a coin pack
+      </label>
+      <label>
+        <input type="radio" name="mode" value="coin" /> Price per coin
+      </label>
+    </fieldset>
+    <div class="field">
+      <label for="price">Price you were shown</label>
+      <input id="price" name="price" type="number" min="0" step="any" inputmode="decimal" />
+    </div>
+    <div class="field" data-pack>
+      <label for="pack-size">Coins in that pack</label>
+      <input id="pack-size" name="packSize" type="number" min="1" step="1" inputmode="numeric" />
+    </div>
+  </form>
+  <output class="results" for="coins currency price pack-size">
+    <span>
+      Estimated cost <strong data-total>–</strong>
+    </span>
+    <span>
+      Price per coin <strong data-per-coin>–</strong>
+    </span>
+  </output>
+</coin-calculator>
+
+<script>
+  import { coinCost, parseAmount } from '@/scripts/calculators';
+  import { trackCalculator } from '@/scripts/analytics';
+
+  class CoinCalculator extends HTMLElement {
+    connectedCallback() {
+      const form = this.querySelector('form')!;
+      const pack = this.querySelector<HTMLElement>('[data-pack]')!;
+
+      const update = () => {
+        const data = new FormData(form);
+        const read = (name: string) => parseAmount(String(data.get(name) ?? ''));
+        const perPack = data.get('mode') === 'pack';
+        pack.hidden = !perPack;
+
+        const result = coinCost(read('coins'), read('price'), perPack ? read('packSize') : 1);
+        const money = (value: number, maximumFractionDigits: number) =>
+          new Intl.NumberFormat(undefined, {
+            style: 'currency',
+            currency: String(data.get('currency')),
+            maximumFractionDigits,
+          }).format(value);
+        this.querySelector('[data-total]')!.textContent = result ? money(result.total, 2) : '–';
+        this.querySelector('[data-per-coin]')!.textContent = result
+          ? money(result.perCoin, 5)
+          : '–';
+      };
+
+      form.addEventListener('submit', (event) => event.preventDefault());
+      form.addEventListener('input', () => {
+        update();
+        trackCalculator('coin-cost');
+      });
+      update();
+    }
+  }
+  customElements.define('coin-calculator', CoinCalculator);
+</script>

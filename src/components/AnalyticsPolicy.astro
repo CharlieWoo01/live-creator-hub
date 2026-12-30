@@ -1,0 +1,26 @@
+---
+/** The analytics part of the Privacy Policy, which depends on whether analytics is configured. */
+const enabled = Boolean(import.meta.env.PUBLIC_POSTHOG_KEY);
+---
+
+{enabled ? (
+  <>
+    <p>
+      If you agree, we use PostHog to count page visits, which categories and calculators are used,
+      and whether guides are read to the end. PostHog receives your IP address and basic browser
+      details, such as screen size and the page you came from, as part of this.
+    </p>
+    <p>
+      We never send the numbers you type into a calculator. Analytics sets no cookies and does not
+      recognise you between page loads. If you say no, or your browser sends a Do Not Track or
+      Global Privacy Control signal, nothing is sent.
+    </p>
+    <p>
+      <button type="button" data-change-consent class="cursor-pointer underline">
+        Change your analytics choice
+      </button>
+    </p>
+  </>
+) : (
+  <p>This site does not use analytics.</p>
+)}

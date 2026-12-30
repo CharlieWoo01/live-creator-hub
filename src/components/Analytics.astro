@@ -1,0 +1,81 @@
+---
+/** Consent prompt and page-level tracking. Renders nothing when analytics is not configured. */
+import { withBase } from '@/utils/url';
+
+const enabled = Boolean(import.meta.env.PUBLIC_POSTHOG_KEY);
+---
+
+{enabled && (
+  <analytics-consent
+    hidden
+    role="region"
+    aria-label="Analytics choice"
+    class="bg-elevated border-border text-foreground fixed inset-x-4 bottom-4 z-50 mx-auto max-w-xl rounded-xl border p-5 text-sm shadow-lg print:hidden"
+  >
+    <p>
+      Can we count page visits and calculator use to improve this site? No cookies, no adverts.{' '}
+      <a href={withBase('/privacy/')} class="text-foreground underline">
+        Privacy Policy
+      </a>
+    </p>
+    <div class="mt-4 flex gap-3">
+      {[
+        ['granted', 'Allow'],
+        ['denied', 'No thanks'],
+      ].map(([value, label]) => (
+        <button
+          type="button"
+          data-consent={value}
+          class="border-muted text-foreground hover:bg-surface cursor-pointer rounded-lg border bg-transparent px-4 py-2 font-semibold"
+        >
+          {label}
+        </button>
+      ))}
+    </div>
+  </analytics-consent>
+)}
+
+<script>
+  import { getConsent, setConsent, track } from '@/scripts/analytics';
+
+  class AnalyticsConsent extends HTMLElement {
+    connectedCallback() {
+      this.hidden = getConsent() !== null;
+      this.addEventListener('click', ({ target }) => {
+        const choice = (target as Element).closest<HTMLElement>('[data-consent]')?.dataset.consent;
+        if (choice !== 'granted' && choice !== 'denied') return;
+        setConsent(choice);
+        this.hidden = true;
+      });
+      // The Privacy Policy has a button to change the answer later.
+      document.querySelector('[data-change-consent]')?.addEventListener('click', () => {
+        this.hidden = false;
+        this.querySelector('button')?.focus();
+      });
+
+      track('$pageview');
+
+      document.addEventListener('click', ({ target }) => {
+        const category = (target as Element).closest<HTMLElement>('[data-category]')?.dataset
+          .category;
+        if (category) track('category_clicked', { category });
+      });
+
+      // A guide counts as read once its end is on screen after at least 15 seconds.
+      const end = document.querySelector<HTMLElement>('[data-guide-end]');
+      if (end) {
+        setTimeout(() => {
+          const observer = new IntersectionObserver(([entry]) => {
+            if (!entry?.isIntersecting) return;
+            observer.disconnect();
+            track('guide_read', { guide: end.dataset.guideEnd! });
+          });
+          observer.observe(end);
+        }, 15_000);
+      }
+    }
+  }
+  if (document.querySelector('analytics-consent')) {
+    customElements.define('analytics-consent', AnalyticsConsent);
+  }
+</script>

@@ -1,6 +1,7 @@
 ---
-/** Adds the site footer to every page, outside <main>. */
+/** Adds the site footer and analytics to every page, outside <main>. */
 import Default from '@astrojs/starlight/components/PageFrame.astro';
+import Analytics from './Analytics.astro';
 import SiteFooter from './SiteFooter.astro';
 ---
 
@@ -9,4 +10,5 @@ import SiteFooter from './SiteFooter.astro';
   <slot name="sidebar" slot="sidebar" />
   <slot />
   <SiteFooter />
+  <Analytics />
 </Default>

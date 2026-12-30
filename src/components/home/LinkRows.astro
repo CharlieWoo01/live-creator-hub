@@ -1,0 +1,22 @@
+---
+interface Props {
+  items: { title: string; description?: string; href: string; category?: string }[];
+}
+---
+
+<ul class="border-border list-none border-t p-0">
+  {Astro.props.items.map(({ title, description, href, category }) => (
+    <li class="border-border border-b">
+      <a
+        href={href}
+        class="group grid gap-x-8 gap-y-1 py-5 no-underline sm:grid-cols-[1fr_auto] sm:items-baseline"
+      >
+        <span>
+          <span class="text-foreground block font-semibold group-hover:underline">{title}</span>
+          {description && <span class="text-muted mt-1 block text-sm">{description}</span>}
+        </span>
+        {category && <span class="text-muted text-sm">{category}</span>}
+      </a>
+    </li>
+  ))}
+</ul>

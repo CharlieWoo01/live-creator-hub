@@ -3,7 +3,7 @@
 An independent educational website for TikTok LIVE creators: guides, battle explainers and small
 calculators. Not affiliated with, endorsed by or sponsored by TikTok.
 
-The project foundation and deployment are in place. The homepage, articles and calculators are next.
+The homepage and section pages are in place. The articles and calculators are next.
 
 ## Stack
 
@@ -43,11 +43,16 @@ description: How to be a good opponent and a good host during LIVE battles.
 ---
 ```
 
+Sections are defined in `src/config/categories.ts`. New articles appear in the sidebar and on their
+section page automatically. Add `featured: true` to list one under "Popular guides" on the homepage;
+pages in `tools/` are listed under "Creator tools".
+
 ## Branding and colours
 
 - Name, description and disclaimer: `src/config/site.ts`
 - Colours, for both themes: the `--hub-*` tokens at the top of `src/styles/global.css`
-- Icon: `public/favicon.svg`
+- Header and footer links: `src/config/navigation.ts`
+- Logo: `src/assets/logo.svg`, and `public/favicon.svg` for the browser tab
 
 ## Environment variables
 
@@ -68,4 +73,4 @@ One-time setup: in the repository, open **Settings → Pages** and set **Source*
 setting by hand.
 
 The site is served from a subpath (`/live-creator-hub/`) on GitHub Pages. Links written by hand must
-therefore be relative or start with `import.meta.env.BASE_URL`; a bare `/guides/` link will break.
+therefore be relative or go through `withBase()` from `src/utils/url.ts`; a bare `/guides/` link will break.

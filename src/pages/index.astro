@@ -1,0 +1,57 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import CategoryGrid from '@/components/home/CategoryGrid.astro';
+import LinkRows from '@/components/home/LinkRows.astro';
+import { site } from '@/config/site';
+import { getArticles, getFeaturedGuides } from '@/utils/articles';
+import { withBase } from '@/utils/url';
+
+const guides = getFeaturedGuides();
+const tools = getArticles('tools');
+const heading = 'text-foreground mb-6 text-2xl font-semibold tracking-tight';
+---
+
+<StarlightPage
+  frontmatter={{
+    title: site.name,
+    description: site.description,
+    template: 'splash',
+    pagefind: false,
+    head: [{ tag: 'title', content: `${site.name}: guides and tools for LIVE creators` }],
+    hero: {
+      title: 'Everything you need to master LIVE.',
+      tagline: site.description,
+      actions: [
+        { text: 'Start Learning', link: withBase('/getting-started/'), variant: 'primary' },
+        { text: 'Explore Tools', link: withBase('/tools/'), variant: 'secondary' },
+      ],
+    },
+  }}
+>
+  <div class="not-content grid gap-16">
+    <section aria-labelledby="categories">
+      <h2 id="categories" class={heading}>
+        Browse by category
+      </h2>
+      <CategoryGrid />
+    </section>
+
+    {/* These sections appear once there is content to show. */}
+    {guides.length > 0 && (
+      <section aria-labelledby="popular-guides">
+        <h2 id="popular-guides" class={heading}>
+          Popular guides
+        </h2>
+        <LinkRows items={guides} />
+      </section>
+    )}
+    {tools.length > 0 && (
+      <section aria-labelledby="creator-tools">
+        <h2 id="creator-tools" class={heading}>
+          Creator tools
+        </h2>
+        <LinkRows items={tools} />
+      </section>
+    )}
+  </div>
+</StarlightPage>

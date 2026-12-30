@@ -1,0 +1,32 @@
+---
+import { Calculator, Gift, Radio, ShieldCheck, Swords, TrendingUp } from '@lucide/astro';
+import { categories } from '@/config/categories';
+import { withBase } from '@/utils/url';
+
+const icons = {
+  'getting-started': Radio,
+  battles: Swords,
+  gifts: Gift,
+  audience: TrendingUp,
+  safety: ShieldCheck,
+  tools: Calculator,
+};
+---
+
+<ul class="border-border bg-border grid list-none gap-px overflow-hidden rounded-xl border p-0 sm:grid-cols-2 lg:grid-cols-3">
+  {categories.map(({ slug, title, description }) => {
+    const Icon = icons[slug];
+    return (
+      <li class="flex">
+        <a
+          href={withBase(`/${slug}/`)}
+          class="bg-surface hover:bg-elevated w-full p-6 no-underline -outline-offset-2"
+        >
+          <Icon size={24} class="text-accent" aria-hidden="true" />
+          <h3 class="text-foreground mt-4 text-lg font-semibold">{title}</h3>
+          <p class="text-muted mt-1 text-sm leading-relaxed">{description}</p>
+        </a>
+      </li>
+    );
+  })}
+</ul>

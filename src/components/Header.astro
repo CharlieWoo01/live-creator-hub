@@ -1,0 +1,77 @@
+---
+/** Replaces Starlight's header to add the main navigation. */
+import { Menu } from '@lucide/astro';
+import Search from '@astrojs/starlight/components/Search.astro';
+import SiteTitle from '@astrojs/starlight/components/SiteTitle.astro';
+import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
+import { primaryNav } from '@/config/navigation';
+import { withBase } from '@/utils/url';
+
+const { hasSidebar } = Astro.locals.starlightRoute;
+const links = primaryNav.map(({ label, path }) => ({
+  label,
+  href: withBase(path),
+  current: Astro.url.pathname.startsWith(withBase(path)),
+}));
+---
+
+<div class="flex h-full items-center gap-4 lg:gap-8">
+  <SiteTitle />
+
+  <nav aria-label="Main" class="hidden lg:block print:hidden">
+    <ul class="flex list-none gap-6 p-0 text-sm font-medium">
+      {links.map(({ label, href, current }) => (
+        <li>
+          <a
+            href={href}
+            aria-current={current ? 'true' : undefined}
+            class="text-muted hover:text-foreground aria-[current]:text-foreground whitespace-nowrap no-underline"
+          >
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  <div class="ms-auto flex justify-end md:w-56 print:hidden">
+    <Search />
+  </div>
+  <div class="hidden md:block print:hidden">
+    <ThemeSelect />
+  </div>
+
+  {/* Pages with a sidebar already have Starlight's mobile menu. */}
+  {!hasSidebar && (
+    <>
+      <button
+        type="button"
+        popovertarget="site-menu"
+        aria-label="Menu"
+        class="text-foreground flex size-8 shrink-0 cursor-pointer items-center justify-center bg-transparent lg:hidden print:hidden"
+      >
+        <Menu size={22} aria-hidden="true" />
+      </button>
+      <div
+        id="site-menu"
+        popover
+        class="bg-surface text-foreground border-border fixed inset-x-0 top-(--sl-nav-height) bottom-auto m-0 w-full border-b px-4 pt-2 pb-4 lg:hidden"
+      >
+        <nav aria-label="Menu">
+          <ul class="mb-3 list-none p-0">
+            {links.map(({ label, href }) => (
+              <li class="border-border border-b">
+                <a href={href} class="text-foreground block py-3 font-medium no-underline">
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div class="md:hidden">
+          <ThemeSelect />
+        </div>
+      </div>
+    </>
+  )}
+</div>

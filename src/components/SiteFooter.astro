@@ -1,0 +1,25 @@
+---
+import { footerNav } from '@/config/navigation';
+import { site } from '@/config/site';
+import { withBase } from '@/utils/url';
+---
+
+<footer class="border-border text-muted border-t px-4 py-10 text-sm print:hidden">
+  <div class="mx-auto grid max-w-[67.5rem] gap-6">
+    <nav aria-label="Footer">
+      <ul class="flex list-none flex-wrap gap-x-6 gap-y-3 p-0">
+        {footerNav.map(({ label, path }) => (
+          <li>
+            <a href={withBase(path)} class="text-foreground no-underline hover:underline">
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <p class="max-w-prose">{site.disclaimer}</p>
+    <p>
+      © {new Date().getFullYear()} {site.name}
+    </p>
+  </div>
+</footer>

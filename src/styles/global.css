@@ -24,6 +24,9 @@
   /* Links and selected items: tints of the primary colour that stay readable as text. */
   --hub-link: #c4b5fd;
   --hub-link-contrast: #2e1065;
+  /* Dark enough for white button text in both themes (the primary colour is not). */
+  --hub-button: #7c3aed;
+  --hub-button-hover: #6d28d9;
 }
 
 :root[data-theme='light'] {
@@ -51,6 +54,8 @@
   --color-elevated: var(--hub-elevated);
   --color-primary: var(--hub-primary);
   --color-primary-hover: var(--hub-primary-hover);
+  --color-button: var(--hub-button);
+  --color-button-hover: var(--hub-button-hover);
   --color-accent: var(--hub-accent);
   --color-foreground: var(--hub-text);
   --color-muted: var(--hub-muted);
@@ -77,4 +82,9 @@
   --sl-color-bg-inline-code: var(--hub-elevated);
   --sl-color-hairline: var(--hub-border);
   --sl-color-hairline-light: var(--hub-border);
+}
+
+.site-title {
+  gap: 0.375rem;
+  color: var(--hub-text);
 }

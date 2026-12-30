@@ -3,6 +3,7 @@ import { loadEnvFile } from 'node:process';
 import starlight from '@astrojs/starlight';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
+import { categories } from './src/config/categories';
 import { site } from './src/config/site';
 
 // Astro does not load .env files before evaluating this config.
@@ -19,7 +20,15 @@ export default defineConfig({
       description: site.description,
       locales: { root: { label: 'English', lang: site.locale } },
       customCss: ['@fontsource-variable/inter', './src/styles/global.css'],
+      logo: { src: './src/assets/logo.svg', alt: '' },
+      sidebar: categories.map(({ slug, title }) => ({
+        label: title,
+        items: [{ autogenerate: { directory: slug } }],
+      })),
       components: {
+        Header: './src/components/Header.astro',
+        Hero: './src/components/home/Hero.astro',
+        PageFrame: './src/components/PageFrame.astro',
         ThemeProvider: './src/components/ThemeProvider.astro',
       },
       lastUpdated: true,

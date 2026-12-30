@@ -1,0 +1,35 @@
+---
+/** Replaces Starlight's hero. Text and actions come from the page's `hero` frontmatter. */
+import SignalVisual from './SignalVisual.astro';
+
+const { data } = Astro.locals.starlightRoute.entry;
+const { title = data.title, tagline, actions = [] } = data.hero ?? {};
+---
+
+<div class="grid items-center gap-10 py-8 md:grid-cols-[1.1fr_1fr] md:py-16">
+  <div>
+    <h1
+      id="_top"
+      class="text-foreground text-4xl leading-[1.08] font-bold tracking-tight text-balance sm:text-5xl lg:text-6xl"
+    >
+      {title}
+    </h1>
+    {tagline && <p class="text-muted mt-5 max-w-lg text-lg leading-relaxed">{tagline}</p>}
+    <div class="mt-8 flex flex-wrap gap-3">
+      {actions.map(({ text, link, variant }) => (
+        <a
+          href={link}
+          class:list={[
+            'rounded-lg border px-5 py-3 font-semibold no-underline',
+            variant === 'primary'
+              ? 'bg-button hover:bg-button-hover border-transparent text-white'
+              : 'border-border text-foreground hover:bg-elevated',
+          ]}
+        >
+          {text}
+        </a>
+      ))}
+    </div>
+  </div>
+  <SignalVisual />
+</div>

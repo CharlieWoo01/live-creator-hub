@@ -1,0 +1,27 @@
+---
+/** Adds related articles above Starlight's "last updated" date and previous/next links. */
+import Default from '@astrojs/starlight/components/Footer.astro';
+import { getRelated } from '@/utils/articles';
+
+const { id, entry } = Astro.locals.starlightRoute;
+const related = getRelated(entry.data.related ?? []);
+---
+
+{id.includes('/') && <div data-guide-end={id} />}
+{related.length > 0 && (
+  <section aria-labelledby="related" class="border-border mt-12 border-t pt-6">
+    <h2 id="related" class="text-foreground text-lg font-semibold">
+      Related
+    </h2>
+    <ul class="mt-3 grid list-none gap-2 p-0">
+      {related.map(({ title, href }) => (
+        <li>
+          <a href={href} class="text-(--hub-link)">
+            {title}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+<Default />

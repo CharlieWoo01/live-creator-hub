@@ -29,3 +29,11 @@ export const getFeaturedGuides = () =>
         .filter(({ featured }) => featured)
         .map((article) => ({ ...article, category: title })),
     );
+
+/** Look up the pages listed in `related`. A wrong ID fails the build instead of linking nowhere. */
+export const getRelated = (ids: string[]) =>
+  ids.map((id) => {
+    const entry = published.find((candidate) => candidate.id === id);
+    if (!entry) throw new Error(`Unknown page in "related" frontmatter: ${id}`);
+    return { title: entry.data.title, href: withBase(`/${id}/`) };
+  });

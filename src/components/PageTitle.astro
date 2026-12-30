@@ -1,0 +1,30 @@
+---
+/** Adds breadcrumbs above the page title. */
+import Default from '@astrojs/starlight/components/PageTitle.astro';
+import { getBreadcrumbs } from '@/utils/breadcrumbs';
+
+const { id, entry } = Astro.locals.starlightRoute;
+const crumbs = id === '404' ? [] : getBreadcrumbs(id, entry.data.title);
+---
+
+{crumbs.length > 0 && (
+  <nav aria-label="Breadcrumb">
+    <ol class="text-muted flex list-none flex-wrap gap-x-2 p-0 text-sm">
+      {crumbs.map(({ label, href }, i) =>
+        i < crumbs.length - 1 ? (
+          <li>
+            <a href={href} class="text-muted hover:text-foreground">
+              {label}
+            </a>
+            <span aria-hidden="true" class="ms-2">
+              /
+            </span>
+          </li>
+        ) : (
+          <li aria-current="page">{label}</li>
+        ),
+      )}
+    </ol>
+  </nav>
+)}
+<Default />

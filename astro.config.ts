@@ -26,9 +26,11 @@ export default defineConfig({
         items: [{ autogenerate: { directory: slug } }],
       })),
       components: {
+        Footer: './src/components/Footer.astro',
         Header: './src/components/Header.astro',
         Hero: './src/components/home/Hero.astro',
         PageFrame: './src/components/PageFrame.astro',
+        PageTitle: './src/components/PageTitle.astro',
         ThemeProvider: './src/components/ThemeProvider.astro',
       },
       lastUpdated: true,

@@ -1,0 +1,23 @@
+---
+import type { CategorySlug } from '@/config/categories';
+import { getArticles } from '@/utils/articles';
+
+interface Props {
+  category: CategorySlug;
+}
+
+const articles = getArticles(Astro.props.category);
+---
+
+{articles.length > 0 ? (
+  <ul>
+    {articles.map(({ title, description, href }) => (
+      <li>
+        <a href={href}>{title}</a>
+        {description && <>: {description}</>}
+      </li>
+    ))}
+  </ul>
+) : (
+  <p>This section is still being written. Check back soon.</p>
+)}
